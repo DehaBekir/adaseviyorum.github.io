@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Senin İçin, Ada</title>
+  <style>
+    :root {
+      --bg: #070312;
+      --pink: #ff2a85;
+      --purple: #bc13fe;
+      --blue: #00f3ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #070312;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      background-color: #070312;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(188, 19, 254, 0.35), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(0, 243, 255, 0.25), transparent 55%),
+        radial-gradient(circle at 50% 50%, rgba(255, 42, 133, 0.18), transparent 65%);
+      z-index: 0;
+    }
+
+    /* GİRİŞ SAHNESİ */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background-color: #070312;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease;
+    }
+
+    #intro.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-heart {
+      font-size: 92px;
+      line-height: 1;
+      color: #ff2a85;
+      cursor: pointer;
+      text-shadow: 0 0 24px #ff2a85, 0 0 48px #bc13fe;
+      animation: introPulse 1.15s ease-in-out infinite;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      will-change: transform, opacity;
+    }
+
+    .intro-heart.burst {
+      animation: none;
+      transform: scale(14);
+      opacity: 0;
+    }
+
+    @keyframes introPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    .intro-label {
+      margin-top: 22px;
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #00f3ff;
+      text-shadow: 0 0 12px rgba(0, 243, 255, 0.85);
+    }
+
+    /* ANA SAHNE */
+    .stage {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 390px;
+      padding: 34px 22px;
+      text-align: center;
+      border-radius: 26px;
+      background-color: rgba(16, 9, 32, 0.92);
+      border: 2px solid #bc13fe;
+      box-shadow:
+        0 0 22px rgba(188, 19, 254, 0.45),
+        0 0 38px rgba(0, 243, 255, 0.22);
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .name {
+      font-size: 3.4rem;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #ffffff;
+      text-shadow: 0 0 12px #ff2a85, 0 0 30px #bc13fe;
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #00f3ff;
+    }
+
+    .lead {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #efeaff;
+      margin-bottom: 22px;
+    }
+
+    .pink {
+      color: #ff2a85;
+      font-weight: 700;
+    }
+
+    .heart-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: 2px solid #ff2a85;
+      background: rgba(255, 42, 133, 0.14);
+      color: #ff2a85;
+      font-size: 44px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(255, 42, 133, 0.55), 0 0 32px rgba(0, 243, 255, 0.25);
+      transition: transform 0.14s ease;
+    }
+
+    .heart-btn:active {
+      transform: scale(0.86);
+    }
+
+    .hint {
+      margin-top: 10px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      color: #c5c5ff;
+    }
+
+    .quote-box {
+      min-height: 78px;
+      padding: 14px;
+      border-radius: 16px;
+      background-color: rgba(188, 19, 254, 0.18);
+      border: 1px solid #ff2a85;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: #ffffff;
+    }
+
+    .counter {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #00f3ff;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+
+  <div id="intro">
+    <div class="intro-heart" id="introHeart" role="button" aria-label="Kalbe dokun">❤</div>
+    <div class="intro-label" id="introLabel">Kalbe Dokun</div>
+  </div>
+
+  <main class="stage">
+    <section class="card" id="card">
+      <h1 class="name">ADA <br>♥<br> BEKİR</h1>
+      <p class="subtitle">Hayatımın En Güzel Kızı</p>
+      <p class="lead">
+        Karanlıkta bile parlayan bir yıldız gibisin.<br>
+        Gülüşün bana <span class="pink">huzur</span>, sesin en güzel melodi.
+      </p>
+
+      <button class="heart-btn" id="heartBtn" type="button" aria-label="Yeni cümle">❤</button>
+      <p class="hint">Kalbe dokun, yeni bir cümle gelsin ADA 'M</p>
+
+      <div class="quote-box" id="quoteBox">İlk cümle için kalbe dokun ✨</div>
+      <div class="counter" id="counter">0 / 10</div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const intro = document.getElementById("intro");
+      const introHeart = document.getElementById("introHeart");
+      const introLabel = document.getElementById("introLabel");
+      const card = document.getElementById("card");
+      const heartBtn = document.getElementById("heartBtn");
+      const quoteBox = document.getElementById("quoteBox");
+      const counter = document.getElementById("counter");
+
+      const quotes = [
+        "Seni her şeyden çok seviyorum, Ada. 💜",
+        "Gözlerinin içine bakmak tüm dünyayı susturuyor. 💙",
+        "Sen benim en güzel tesadüfüm ve sonsuzumsun. 💖",
+        "İyi ki varsın, iyi ki kalbimdesin. ✨",
+        "Gülüşün en karanlık günümü bile aydınlatıyor. 💫",
+        "Seninle geçen her saniye en değerli anım. 💜",
+        "Dünyanın en güzel yeri, senin yanında olduğum yer. 💙",
+        "Kalbim hep senin adını fısıldıyor. 💖",
+        "Her halinle, her gülüşünle kusursuzsun. ✨",
+        "Sonsuza kadar elim elinde olsun, Ada. ❤️"
+      ];
+
+      let index = 0;
+      let opened = false;
+
+      function openCard() {
+        if (opened) return;
+        opened = true;
+        introLabel.style.opacity = "0";
+        introHeart.classList.add("burst");
+
+        setTimeout(function () {
+          intro.classList.add("done");
+          card.classList.add("show");
+        }, 280);
+
+        setTimeout(function () {
+          intro.style.display = "none";
+        }, 760);
+      }
+
+      introHeart.addEventListener("click", openCard);
+      introHeart.addEventListener("touchend", function (e) {
+        e.preventDefault();
+        openCard();
+      }, { passive: false });
+
+      heartBtn.addEventListener("click", function () {
+        quoteBox.textContent = quotes[index];
+        counter.textContent = (index + 1) + " / " + quotes.length;
+        index = (index + 1) % quotes.length;
+      });
+    })();
+  </script>
+</body>
+</html>
